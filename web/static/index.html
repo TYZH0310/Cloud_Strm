@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Cloud STRM — 夸克TV 自动生成 STRM 与旁挂文件的自托管管理台">
+  <title>Cloud STRM · 夸克TV 自动 STRM</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#view-root">跳到主要内容</a>
+
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-grid" aria-hidden="true"></div>
+    <div class="auth-halo auth-halo-a" aria-hidden="true"></div>
+    <div class="auth-halo auth-halo-b" aria-hidden="true"></div>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="brand brand-large">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M13 8.5v23l20-11.5-20-11.5Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Cloud STRM</span>
+          <span class="brand-sub">夸克TV · 自动 STRM</span>
+        </span>
+      </div>
+      <div id="auth-copy" class="auth-copy"></div>
+      <form id="auth-form" class="auth-form" novalidate autocomplete="on"></form>
+      <div class="auth-foot">
+        <span class="lock-dot" aria-hidden="true"></span>
+        管理入口仅保存在你的服务器上
+      </div>
+    </section>
+    <div class="auth-tags" aria-hidden="true">
+      <span>直连夸克TV</span><i></i><span>增量更新</span><i></i><span>安全清理</span><i></i><span>旁挂文件</span>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M13 8.5v23l20-11.5-20-11.5Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Cloud STRM</span>
+          <span class="brand-sub">夸克TV · 自动 STRM</span>
+        </span>
+      </div>
+
+      <nav class="nav" aria-label="主导航">
+        <button type="button" class="nav-item" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>总览</span>
+        </button>
+        <button type="button" class="nav-item" data-view="tasks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16M4 12h16M4 18.5h9"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M18.5 17.2v2.2l1.4.9"/></svg>
+          <span>任务</span>
+        </button>
+        <button type="button" class="nav-item" data-view="account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          <span>夸克账号</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div id="sidebar-account" class="sidebar-account"></div>
+        <button id="logout-btn" type="button" class="logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/></svg>
+          退出登录
+        </button>
+        <div id="version-line" class="version-line"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-copy">
+          <div id="page-eyebrow" class="eyebrow">工作台</div>
+          <h1 id="page-title">总览</h1>
+          <p id="page-subtitle" class="page-subtitle"></p>
+        </div>
+        <div id="page-actions" class="page-actions"></div>
+      </header>
+      <div id="view-root" class="view-root" tabindex="-1"></div>
+      <footer class="main-foot">Cloud STRM · 本地自托管 · 夸克TV STRM 自动生成</footer>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <noscript><div class="noscript">Cloud STRM 需要启用 JavaScript 才能使用管理界面。</div></noscript>
+  <script src="/app.js" defer></script>
+</body>
+</html>

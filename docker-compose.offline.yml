@@ -1,0 +1,31 @@
+# Offline deployment using a prebuilt image loaded with `docker load`.
+# The archive files live in ./dist; see README.md "离线镜像包（.tar.gz）".
+#
+# x86_64 is the default. For ARM, set CLOUDSTRM_IMAGE first:
+#   Linux:     CLOUDSTRM_IMAGE=cloudstrm:1.1.0-armv7 docker compose -f docker-compose.offline.yml up -d
+#   PowerShell:$env:CLOUDSTRM_IMAGE = "cloudstrm:1.1.0-armv7"
+#              docker compose -f docker-compose.offline.yml up -d
+services:
+  cloudstrm:
+    image: ${CLOUDSTRM_IMAGE:-cloudstrm:1.1.0-amd64}
+    container_name: cloudstrm
+    restart: unless-stopped
+    ports:
+      - "8030:8030"
+    environment:
+      TZ: Asia/Shanghai
+      CLOUDSTRM_ADDR: ":8030"
+      CLOUDSTRM_DATA_DIR: "/config"
+    volumes:
+      - ./data:/config
+      - ./strm:/strm
+    # The image runs as UID/GID 1000. On Linux, make these directories writable
+    # by that UID first: mkdir -p data strm && sudo chown -R 1000:1000 data strm
+    # On NAS systems with restrictive permissions you may override:
+    # user: "0:0"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8030/api/status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

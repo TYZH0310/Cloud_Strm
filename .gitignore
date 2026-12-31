@@ -1,0 +1,18 @@
+# Local tooling, references and runtime data
+.tools/
+.reference/
+data/
+strm/
+config/
+*.exe
+tmp_uitest/
+.tmp/
+dist/
+*.tmp
+coverage.*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
